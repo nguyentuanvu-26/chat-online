@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <title>Chat Online</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">💬 Chat Online</div>
+
+    <!-- Vùng hiển thị tin nhắn -->
+    <div id="messages"></div>
+
+    <!-- Nhập tin nhắn -->
+    <div class="chat-input">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Nhập tin nhắn..."
+            autocomplete="off"
+        >
+        <button onclick="sendMessage()">Gửi</button>
+    </div>
+</div>
+
+<script>
+    // Kết nối socket
+    const socket = io();
+
+    const messagesDiv = document.getElementById("messages");
+    const messageInput = document.getElementById("messageInput");
+
+    // Gửi tin nhắn
+    function sendMessage() {
+        const message = messageInput.value.trim();
+        if (message === "") return;
+
+        // Hiển thị tin nhắn của mình (bên phải)
+        addMessage(message, "my-message");
+
+        // Gửi lên server
+        socket.emit("chat message", message);
+
+        messageInput.value = "";
+    }
+
+    // Nhận tin nhắn từ người khác
+    socket.on("chat message", (msg) => {
+        addMessage(msg, "other-message");
+    });
+
+    // Hàm thêm tin nhắn vào khung chat
+    function addMessage(text, className) {
+        const msgDiv = document.createElement("div");
+        msgDiv.className = className;
+        msgDiv.textContent = text;
+
+        messagesDiv.appendChild(msgDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    // Nhấn Enter để gửi
+    messageInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

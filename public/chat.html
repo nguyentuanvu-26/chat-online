@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Phòng chat</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<div class="chat-container">
+  <!-- khung tin nhắn -->
+  <div id="chat-box"></div>
+
+  <!-- ô nhập -->
+  <div class="chat-input">
+    <input
+      id="msg"
+      type="text"
+      placeholder="Nhập tin nhắn..."
+      autocomplete="off"
+    >
+    <button onclick="send()">Gửi</button>
+  </div>
+</div>
+
+<script>
+  const socket = io();
+  let myName = "";
+
+  // lấy tên user từ session
+  fetch("/me")
+    .then(res => res.text())
+    .then(name => myName = name);
+
+  // gửi tin nhắn
+  function send() {
+    const input = document.getElementById("msg");
+    const text = input.value.trim();
+
+    if (text !== "") {
+      socket.emit("chat", text);
+      input.value = "";
+    }
+  }
+
+  // ENTER để gửi
+  document.getElementById("msg").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      send();
+    }
+  });
+
+  // nhận tin nhắn
+  socket.on("chat", data => {
+    const chatBox = document.getElementById("chat-box");
+    const msgDiv = document.createElement("div");
+
+    msgDiv.classList.add("message");
+    msgDiv.classList.add(data.user === myName ? "me" : "other");
+
+    msgDiv.innerHTML = `
+      <div class="username">${data.user}</div>
+      <div class="text">${data.msg}</div>
+    `;
+
+    chatBox.appendChild(msgDiv);
+
+    // tự cuộn xuống cuối
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
+</script>
+
+</body>
+</html>

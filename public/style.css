@@ -1,95 +1,80 @@
-* {
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
 body {
-    margin: 0;
-    height: 100vh;
-    background: #f2f2f2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  background: #f0f2f5;
+  font-family: Arial, sans-serif;
 }
 
-/* Khung chat chính */
 .chat-container {
-    width: 400px;
-    max-width: 95%;
-    height: 500px;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.15);
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
+  width: 400px;
+  height: 500px;
+  background: white;
+  margin: 40px auto;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
 }
 
-/* Tiêu đề */
-.chat-header {
-    text-align: center;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 10px;
+/* khung tin nhắn */
+#chat-box {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #e5ddd5;
 }
 
-/* Vùng hiển thị tin nhắn */
-#messages {
-    flex: 1;                    /* TỰ GIÃN */
-    border: 1px solid #ccc;
-    padding: 10px;
-    overflow-y: auto;           /* SCROLL */
-    display: flex;
-    flex-direction: column;
-    background: #fafafa;
+/* chung cho tin nhắn */
+.message {
+  max-width: 70%;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  word-wrap: break-word;
 }
 
-/* Tin nhắn của mình (bên phải) */
-.my-message {
-    align-self: flex-end;
-    background: #dcf8c6;
-    padding: 8px 12px;
-    margin: 4px 0;
-    border-radius: 12px 12px 0 12px;
-    max-width: 70%;
-    word-wrap: break-word;
+/* tên người dùng */
+.username {
+  font-size: 11px;        /* nhỏ hơn */
+  color: #555;
+  margin-bottom: 3px;
 }
 
-/* Tin nhắn người khác (bên trái) */
-.other-message {
-    align-self: flex-start;
-    background: #e5e5e5;
-    padding: 8px 12px;
-    margin: 4px 0;
-    border-radius: 12px 12px 12px 0;
-    max-width: 70%;
-    word-wrap: break-word;
+/* nội dung tin nhắn */
+.text {
+  font-size: 15px;        /* to hơn */
+  line-height: 1.4;
 }
 
-/* Khu nhập tin nhắn */
+/* tin của mình – bên phải */
+.me {
+  background: #dcf8c6;
+  margin-left: auto;
+  text-align: right;
+}
+
+/* tin người khác – bên trái */
+.other {
+  background: white;
+  margin-right: auto;
+}
+
+
+/* ô nhập */
 .chat-input {
-    display: flex;
-    margin-top: 10px;
+  display: flex;
+  border-top: 1px solid #ccc;
 }
 
 .chat-input input {
-    flex: 1;
-    padding: 8px;
-    font-size: 14px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
 }
 
 .chat-input button {
-    margin-left: 6px;
-    padding: 8px 12px;
-    background: #4CAF50;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.chat-input button:hover {
-    background: #45a049;
+  padding: 10px 15px;
+  border: none;
+  background: #4caf50;
+  color: white;
+  cursor: pointer;
 }
